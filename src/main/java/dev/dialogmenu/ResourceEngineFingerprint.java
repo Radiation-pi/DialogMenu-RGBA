@@ -37,7 +37,7 @@ final class ResourceEngineFingerprint {
                 }
                 var content = sha256();
                 try (var input = zip.getInputStream(entry)) {
-                    if (name.equals("paper-plugin.yml")) {
+                    if (name.equals("plugin.yml") || name.equals("paper-plugin.yml")) {
                         // 仅版本字段与资源行为无关；依赖、入口和其他描述仍进入指纹。
                         var metadata = new String(input.readAllBytes(), StandardCharsets.UTF_8)
                             .replaceFirst("(?m)^version: [0-9]+\\.[0-9]+\\.[0-9]+$", "version: <release>");
